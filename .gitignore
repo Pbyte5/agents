@@ -1,0 +1,117 @@
+# ==========================================
+# 1. SECRETOS Y SEGURIDAD (CRÍTICO)
+# ==========================================
+.env
+.env.*
+!.env.example
+*.p8
+*.pem
+*.key
+*.crt
+*credentials*
+*secret*
+
+# ==========================================
+# 2. PYTHON Y ENTORNOS VIRTUALES
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Entornos virtuales
+.venv/
+venv/
+ENV/
+env/
+.conda/
+
+# Cachés de herramientas y tests
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# 3. AIRFLOW Y LOGS
+# ==========================================
+airflow/logs/
+airflow/webserver_config.py
+*.log
+*.pid
+airflow-webserver.*
+unittests.cfg
+
+# ==========================================
+# 4. DATOS Y ALMACENAMIENTO LOCAL (SEAWEEDFS)
+# ==========================================
+# Ignorar todo en data/ excepto muestras controladas
+data/*
+!data/samples/
+!data/samples/.gitkeep
+
+# Volumen persistente de SeaweedFS y archivos crudos pesados
+data/seaweedfs_storage/
+*.csv
+*.parquet
+*.avro
+*.orc
+*.xlsx
+*.db
+*.sqlite
+*.sqlite3
+
+# Permitir únicamente los archivos de muestra dentro de data/samples/
+!data/samples/*.csv
+!data/samples/*.json
+!data/samples/*.parquet
+
+# ==========================================
+# 5. RESULTADOS Y SCRIPTS DE AGENTES
+# ==========================================
+# Ignorar reportes pesados, pero VERSIONAR los borradores de los agentes
+outputs/*
+!outputs/scripts/
+!outputs/scripts/.gitkeep
+!outputs/reports/.gitkeep
+
+# ==========================================
+# 6. SNOWFLAKE Y HERRAMIENTAS DE DATOS
+# ==========================================
+.snowsql/
+snowsql_rt.log*
+dbt_packages/
+target/
+logs/
+
+# ==========================================
+# 7. EDITORES (VS CODE) Y SISTEMA OPERATIVO
+# ==========================================
+# Ignorar configuraciones personales de VS Code, EXCEPTO los íconos del proyecto
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Windows y macOS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store

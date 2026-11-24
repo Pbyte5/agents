@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "snowflake-cafe-andino": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--with",
+        "setuptools",
+        "--with",
+        "mcp<2",
+        "--with",
+        "mcp-snowflake-server",
+        "--with",
+        "pyOpenSSL>=24.2.0",
+        "mcp_snowflake_server",
+        "--account",
+        "YKFBZJV-QF21511",
+        "--user",
+        "AGENT_IA",
+        "--password",
+        "agent_activity123",
+        "--role",
+        "ROLE_AGENT_READ",
+        "--warehouse",
+        "AGENTTEST",
+        "--database",
+        "CAFE_ANDINO",
+        "--schema",
+        "RAW"
+      ]
+    }
+  }
+}
