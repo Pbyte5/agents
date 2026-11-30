@@ -1,0 +1,37 @@
+[
+    {
+        "pedido_id": 105,
+        "fecha": "2026-11-07",
+        "id_cliente": 5,
+        "cliente": {
+            "ciudad": "Cali"
+        },
+        "items": [
+            {
+                "producto": "Croissant",
+                "cantidad": 2,
+                "precio": 8000
+            },
+            {
+                "producto": "Café americano",
+                "cantidad": 1,
+                "precio": 6500
+            }
+        ]
+    },
+{
+        "pedido_id": 106,
+        "fecha": "2026-11-07",
+        "id_cliente": 1,
+        "cliente": {
+            "ciudad": "Bogotá"
+        },
+        "items": [
+            {
+                "producto": "Capuchino",
+                "cantidad": 3,
+                "precio": 9000
+            }
+        ]
+    }
+]

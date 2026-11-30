@@ -1,0 +1,64 @@
+[
+    {
+        "pedido_id": 101,
+        "fecha": "2026-11-05",
+        "id_cliente": 1,
+        "cliente": {
+            "ciudad": "Bogotá"
+        },
+        "items": [
+            {
+                "producto": "Capuchino",
+                "cantidad": 2,
+                "precio": 9000
+            },
+            {
+                "producto": "Croissant",
+                "cantidad": 1,
+                "precio": 8000
+            }
+        ]
+    },
+    {
+        "pedido_id": 102,
+        "fecha": "2026-11-05",
+        "id_cliente": 2,
+        "cliente": {
+            "ciudad": "Cali"
+        },
+        "items": [
+            {
+                "producto": "Café americano",
+                "cantidad": 3,
+                "precio": 6500
+            }
+        ]
+    },
+    {
+        "pedido_id": 103,
+        "fecha": "2026-11-06",
+        "id_cliente": 3,
+        "cliente": {},
+        "items": [
+            {
+                "producto": "Croissant",
+                "cantidad": 4,
+                "precio": 8000
+            },
+            {
+                "producto": "Capuchino",
+                "cantidad": 1,
+                "precio": 9000
+            }
+        ]
+    },
+    {
+        "pedido_id": 104,
+        "fecha": "2026-11-06",
+        "id_cliente": 4,
+        "cliente": {
+            "ciudad": "Bogotá"
+        },
+        "items": []
+    }
+]

@@ -1,10 +1,27 @@
-Tasks MAP: Effort, Impact y Delegation
-| Task | Effort | Impact | Responsible | Reason |
-| :--- | :--- | :--- | :--- | :--- |
-| Configure Warehouse, DB y Role in Snowflake | Low | Hight | Human | Cost control and first permissions. |
-| Write DDL, File Formats y COPY INTO | Medium | High | Agent (sql_engineer) + Human verification | Accelerated Syntax, but it needs validate data types. |
-| Decide before corrupted rows (id_venta=7) | Low | High | Human | Bussiness decision/data quality (Discard vs. Fix). |
-| Write query wtih LATERAL FLATTEN and SNOWPIPE | Medium | High | Agent (sql_engineer) + Human Verification | Standard pattern in Snowflake; human verifies JSON path. |
-| Upload files (PUT/Snowsight) and execute scripts| Low | High | Human | Agents do not have write/execute permissions in Snowflake. |
-| DDcument tables, workflow, and update status | Medium | Medum | Agent (doc_writer) | TRepetitive task ideal to delegate after verifying scripts. |
-| Draft executive summary of queries | Low | High | Agent(data_analyst) + Human verification| HHuman cross-checks figures against Snowsight before delivery. |
+# Task Matrix (Parts 1 to 6): Effort, Impact, Ownership & Review
+
+Per Part 7.3 of the Café Andino integrative exercise, this matrix classifies every major task across Parts 1–6 by **Effort**, **Impact**, **Responsible Party** (`Human`, `Agent`, or `Both`), and **Human Review Requirement**.
+
+| Part | Task | Effort | Impact | Responsible | Requires Human Review? | Reason |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Part 1** | Create `CAFE_ANDINO` database, schemas (`RAW`, `STAGING`, `ANALYTICS`), and warehouses (`WH_CARGA`, `WH_CONSULTA`) | Low | High | Both (`sql_agent` + Human) | Yes | Agent drafts DDL; human reviews cost/auto-suspend settings and executes in Snowflake. |
+| **Part 1** | Answer why two separate warehouses are used and explain storage vs. compute billing (max 5 lines) | Low | Medium | Both (`performance_agent` + Human) | Yes | Agent drafts concise explanation; human validates accuracy and submits. |
+| **Part 2** | Create `RAW.VENTAS`, `RAW.CLIENTES`, `FF_CSV_CAFE`, `STG_VENTAS`, `STG_CLIENTES` | Low | High | Both (`sql_agent` + Human) | Yes | Agent ensures Snowflake syntax and audit columns; human verifies types and runs DDL. |
+| **Part 2** | Upload CSV files (`ventas_1..3.csv`, `clientes.csv`) to internal stages (`PUT` / Snowsight) | Low | High | Human | N/A (Human action) | Agents have no write/upload access to Snowflake stages. |
+| **Part 2** | Run `VALIDATION_MODE = 'RETURN_ERRORS'` on `ventas_1.csv` and diagnose failing row (`id_venta = 7`) | Low | High | Both (`quality_agent` + Human) | Yes | Human runs validation in Snowflake; `quality_agent` analyzes error output and proposes remediation. |
+| **Part 2** | Decide policy for corrupted/ambiguous rows (`id_venta = 7` `'dos'`, `id_venta = 11` `DD/MM/YYYY`, `ventas_3.csv` missing `precio_unit`) | Low | High | Human (with `quality_agent` options) | Yes | Business data-handling choices (reject vs. transform vs. enrich) must be approved by a human. |
+| **Part 2** | Draft & verify idempotent `COPY INTO` / `MERGE` loads (`ventas_1..3.csv`, `clientes.csv`) and zero-duplicate proof queries | Medium | High | Both (`sql_agent` + Human) | Yes | Agent drafts `MERGE` and `TRY_TO_DATE` / price-lookup logic; human executes and confirms row counts. |
+| **Part 3** | Create `RAW.PEDIDOS` (`VARIANT`), `STG_PEDIDOS`, `STAGING.PEDIDOS_DETALLE`, `STAGING.PEDIDOS_SIN_ITEMS` | Medium | High | Both (`sql_agent` + Human) | Yes | Agent designs semi-structured schema and quarantine table; human approves and executes. |
+| **Part 3** | Draft `LATERAL FLATTEN` + cleaning rules (Order `102` string qty, `103` city fallback, `104` empty `items` quarantine) | Medium | High | Both (`sql_agent`, `quality_agent` + Human) | Yes | Standard JSON flattening pattern; human verifies JSON paths and business rules. |
+| **Part 3** | Create `STG_PEDIDOS_PIPE` and Snowpipe `PIPE_PEDIDOS`, upload `pedidos_2.json`, trigger refresh, and inspect `SYSTEM$PIPE_STATUS` / `COPY_HISTORY` | Medium | High | Both (`sql_agent` + Human) | Yes | `ALTER PIPE ... REFRESH` and stage uploads require human execution and verification. |
+| **Part 4** | Create Stream on `RAW.PEDIDOS` and `TASK_PEDIDOS_DETALLE` (5-min schedule on `WH_CARGA` replacing existing `pedido_id`) | Medium | High | Both (`sql_agent` + Human) | Yes | Incremental `MERGE`/replace logic and scheduled compute (`TASK`) require human approval before resuming. |
+| **Part 4** | Create Dynamic Table `ANALYTICS.RESUMEN_DIARIO` and justify `TARGET_LAG` (2 lines) | Medium | High | Both (`sql_agent`, `performance_agent` + Human) | Yes | Target lag directly affects freshness vs. compute cost; human approves lag and executes DDL. |
+| **Part 4** | Upload `pedidos_3.json`, verify `107`/`102` + task history, and suspend task & dynamic table | Low | High | Human (verified with `sql_agent` queries) | Yes | Human uploads file, checks Snowflake execution history, and suspends resources to stop credit burn. |
+| **Part 5** | Generate `ANALYTICS.VENTAS_HISTORICO` (5M+ rows) using Snowflake `GENERATOR` | Low | Medium | Both (`sql_agent`, `performance_agent` + Human) | Yes | Large synthetic generation consumes compute; human executes on `WH_CONSULTA`. |
+| **Part 5** | Run 2026 revenue query across 4 cache situations (a–d) and `XSMALL` vs. `SMALL` test, then compile benchmark table | Medium | High | Both (Human executes + `performance_agent` analyzes) | Yes | Only human can execute queries in Snowflake and capture real Query Profile metrics (`performance_agent` never fabricates timings). |
+| **Part 5** | Analyze micro-partitions, apply `CLUSTER BY (fecha)` on `VENTAS_HISTORICO`, audit top-3 slow queries, and suspend warehouses | Medium | High | Both (`performance_agent`, `sql_agent` + Human) | Yes | Clustering incurs automatic reclustering credits and warehouse resizing requires explicit human approval. |
+| **Part 6** | Create roles (`R_INGENIERIA`, `R_ANALISIS`, `R_GERENCIA`), assign to `SYSADMIN`, and grant schema + `FUTURE` privileges | Medium | High | Both (`security_agent`, `sql_agent` + Human) | Yes | Mandatory rule: no agent may grant or modify roles/privileges without explicit human approval. |
+| **Part 6** | Create `STAGING.CLIENTES`, test 3 allowed + 3 denied actions per role, and record 3-column verification matrix | Medium | High | Both (Human executes + `security_agent` reviews) | Yes | Human switches roles in Snowflake and captures actual PASS/DENIED results. |
+| **Part 6** | Create and attach Masking Policy (`correo`) and Row Access Policy (`Bogotá` filter) or Edition fallback (`SECURE VIEW`) | High | High | Both (`security_agent`, `sql_agent` + Human) | Yes | Mandatory rule: security policies require explicit human authorization; human verifies Snowflake Edition support. |
+| **Part 6** | Run Snowflake privilege audit views/commands (`SHOW GRANTS`, `ACCOUNT_USAGE`) | Low | Medium | Both (`security_agent` + Human) | Yes | Agent drafts read-only audit queries; human runs and validates least-privilege compliance. |
+| **Part 7** | Maintain `outputs/reports/bitacora_ejercicio.md`, `.gemini/context/status.md`, `decisions.md`, and `outputs/reports/*` | Medium | Medium | Both (Agent drafts + Human verifies) | Yes | Every agent recommendation must be verified in Snowflake before being marked resolved. |

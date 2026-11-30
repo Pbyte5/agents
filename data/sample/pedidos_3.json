@@ -1,0 +1,32 @@
+[
+    {
+        "pedido_id": 107,
+        "fecha": "2026-11-08",
+        "id_cliente": 3,
+        "cliente": {
+            "ciudad": "Medellín"
+        },
+        "items": [
+            {
+                "producto": "Croissant",
+                "cantidad": 6,
+                "precio": 8000
+            }
+        ]
+    },
+{
+        "pedido_id": 102,
+        "fecha": "2026-11-05",
+        "id_cliente": 2,
+        "cliente": {
+            "ciudad": "Cali"
+        },
+        "items": [
+            {
+                "producto": "Café americano",
+                "cantidad": 4,
+                "precio": 6500
+            }
+        ]
+    }
+]
